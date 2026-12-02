@@ -21,10 +21,15 @@ foreach ($tracks as $track) { $levels = $passedByTrack[$track['slug']] ?? []; $c
 <?php if ($message !== ''): ?><p class="auth-message" role="alert"><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></p><?php endif; ?>
 <div class="reward-summary"><div class="reward-stat"><strong><?php echo $totalPoints; ?></strong><span>Points</span></div><div class="reward-stat"><strong><?php echo $totalBadges; ?></strong><span>Badges</span></div></div>
 <div class="track-grid">
-<?php foreach ($tracks as $track): $levels = $passedByTrack[$track['slug']] ?? []; $complete = count($levels) === 3; $projectCount = 0; foreach ($completedKeys as $key) { if (strpos($key, $track['slug'] . '-project-') === 0) { $projectCount++; } } $trackPoints = count($levels) * 100 + ($complete ? 300 : 0) + $projectCount * 25; ?>
+<?php foreach ($tracks as $trackIndex => $track): $levels = $passedByTrack[$track['slug']] ?? []; $complete = count($levels) === 3; $projectCount = 0; foreach ($completedKeys as $key) { if (strpos($key, $track['slug'] . '-project-') === 0) { $projectCount++; } } $nextTrack = $tracks[$trackIndex + 1] ?? null; $trackPoints = count($levels) * 100 + ($complete ? 300 : 0) + $projectCount * 25; ?>
 <section class="track-card reward-card"><div class="track-card-heading"><span class="track-icon" aria-hidden="true"><?php echo $complete ? '🏆' : htmlspecialchars($track['icon'], ENT_QUOTES, 'UTF-8'); ?></span><div><h2><?php echo htmlspecialchars($track['name'], ENT_QUOTES, 'UTF-8'); ?></h2><p><?php echo count($levels); ?>/3 levels passed · <?php echo $trackPoints; ?> points</p></div></div>
 <p class="reward-badge <?php echo $complete ? 'badge-earned' : 'badge-locked'; ?>"><?php echo $complete ? 'Track completion badge earned' : 'Track badge unlocks after all 3 levels'; ?></p>
 <p class="reward-badge <?php echo $projectCount > 0 ? 'badge-earned' : 'badge-locked'; ?>"><?php echo $projectCount; ?> project badge<?php echo $projectCount === 1 ? '' : 's'; ?> earned</p>
+<?php if ($complete && $nextTrack !== null): ?>
+<p class="next-track-prompt">Your next track: <a href="tracks.php#<?php echo htmlspecialchars($nextTrack['slug'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($nextTrack['name'], ENT_QUOTES, 'UTF-8'); ?></a></p>
+<?php elseif ($complete): ?>
+<p class="next-track-prompt">You have completed every learning track. Choose a project to keep building.</p>
+<?php endif; ?>
 <div class="quiz-actions"><?php if ($complete): ?><a class="primary-btn" href="certificate.php?track=<?php echo rawurlencode($track['slug']); ?>">View certificate</a><?php endif; ?><a class="secondary-btn" href="track_projects.php#<?php echo htmlspecialchars($track['slug'], ENT_QUOTES, 'UTF-8'); ?>">Project ideas</a><a class="secondary-btn" href="tracks.php#<?php echo htmlspecialchars($track['slug'], ENT_QUOTES, 'UTF-8'); ?>">Continue learning</a></div>
 </section>
 <?php endforeach; ?>
