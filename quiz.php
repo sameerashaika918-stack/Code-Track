@@ -69,15 +69,19 @@ $sessionLesson = $track['levels'][$levelNumber - 1]['lesson'];
 $userId = (int) $_SESSION['user_id'];
 $progressError = '';
 $passedLevels = [];
+$completedLessonTopics = [];
 $dbReady = false;
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/quiz_progress.php';
+require_once __DIR__ . '/includes/lesson_progress.php';
 try {
     ensureQuizAttemptsTable($conn);
+    ensureLessonProgressTable($conn);
     $passedLevels = getPassedQuizLevels($conn, $userId, $trackSlug);
+    $completedLessonTopics = getCompletedLessonTopics($conn, $userId);
     $dbReady = true;
 } catch (Throwable $exception) {
-    $progressError = 'Progress storage is not available right now. Your answers will not be saved.';
+    $progressError = 'Progress storage is not available right now. The quiz stays closed until progress can be checked.';
 }
 
 $unlocked = true;
@@ -90,6 +94,17 @@ for ($requiredLevel = 1; $requiredLevel < $levelNumber; $requiredLevel++) {
 if (!$unlocked) {
     http_response_code(403);
     header('Location: tracks.php');
+    exit();
+}
+
+$requiredTopics = $track['levels'][$levelNumber - 1]['topics'];
+$completedTopics = $completedLessonTopics[$trackSlug][$levelNumber] ?? [];
+$allTopicsComplete = count($requiredTopics) > 0
+    && count(array_unique(array_intersect($requiredTopics, $completedTopics))) === count($requiredTopics);
+if ($dbReady && !$allTopicsComplete) {
+    $_SESSION['lesson_notice'] = 'Open each topic, study its explanation and example, then mark it complete before starting this quiz.';
+    header('Location: tracks.php?track=' . rawurlencode($trackSlug) . '&level=' . $levelNumber . '#'
+        . rawurlencode($trackSlug . '-level-' . $levelNumber));
     exit();
 }
 

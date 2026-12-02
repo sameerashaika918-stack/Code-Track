@@ -524,22 +524,61 @@ html {
 
 .track-grid {
     display: grid;
-    gap: 24px;
+    max-width: 820px;
+    margin: 0 auto;
+    gap: 12px;
 }
 
 .track-card {
-    padding: 26px;
+    overflow: hidden;
     border: 1px solid #e3e9f5;
     border-radius: 16px;
     background: #fff;
     box-shadow: 0 8px 24px rgba(32, 43, 69, .06);
 }
 
-.track-card-heading {
+.track-card-summary {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 16px;
-    margin-bottom: 22px;
+    padding: 18px 22px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.track-card-summary::-webkit-details-marker {
+    display: none;
+}
+
+.track-card-summary::after {
+    content: "+";
+    margin-left: auto;
+    color: #3454d1;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.track-card[open] > .track-card-summary {
+    border-bottom: 1px solid #e3e9f5;
+}
+
+.track-card[open] > .track-card-summary::after {
+    content: "−";
+}
+
+.track-toggle-label {
+    color: #626b7d;
+    font-size: 13px;
+}
+
+.track-card-content {
+    padding: 20px 22px 24px;
+}
+
+.track-description {
+    margin: 0 0 20px;
+    color: #626b7d;
+    line-height: 1.6;
 }
 
 .track-icon {
@@ -557,6 +596,10 @@ html {
     margin: 0 0 7px;
     color: #202b45;
     font-size: 22px;
+}
+
+.track-card-summary h2 {
+    margin: 0;
 }
 
 .track-card-heading p,
@@ -608,6 +651,96 @@ html {
     margin-top: 5px;
 }
 
+.topic-progress {
+    margin: 14px 0 10px;
+    color: #626b7d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.topic-list {
+    display: grid;
+    gap: 8px;
+}
+
+.topic-lesson {
+    overflow: hidden;
+    border: 1px solid #e1e7f4;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.topic-lesson > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    color: #202b45;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.topic-lesson > summary::-webkit-details-marker {
+    display: none;
+}
+
+.topic-lesson > summary::after {
+    content: "+";
+    order: 1;
+    color: #3454d1;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.topic-lesson[open] > summary::after {
+    content: "−";
+}
+
+.topic-check {
+    margin-left: auto;
+    color: #626b7d;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.topic-check.is-complete,
+.topic-complete-note {
+    color: #16744a;
+}
+
+.topic-lesson-content {
+    padding: 0 12px 14px;
+    color: #49546b;
+    line-height: 1.65;
+}
+
+.topic-lesson-content p {
+    margin: 0 0 10px;
+}
+
+.topic-lesson-content pre {
+    overflow-x: auto;
+    margin: 10px 0 14px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #202b45;
+    color: #f4f7ff;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre;
+}
+
+.topic-complete-form {
+    margin-top: 12px;
+}
+
+.topic-complete-note {
+    font-weight: 700;
+}
+
 .project-ideas {
     margin-top: 18px;
     border-top: 1px solid #e3e9f5;
@@ -629,8 +762,17 @@ html {
         padding-top: 36px;
     }
 
-    .track-card {
-        padding: 20px;
+    .track-card-summary {
+        gap: 12px;
+        padding: 15px 16px;
+    }
+
+    .track-card-content {
+        padding: 16px;
+    }
+
+    .track-toggle-label {
+        display: none;
     }
 }
 /* Account pages */
