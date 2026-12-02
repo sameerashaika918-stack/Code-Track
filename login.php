@@ -32,8 +32,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $_SESSION["user_id"] = $user["user_id"];
                 $_SESSION["full_name"] = $user["full_name"];
 
-                $message = "Login successful! Welcome, " .
-                    htmlspecialchars($user["full_name"]) . "!";
+                header("Location: dashboard.php");
+                exit();
             } else {
                 $message = "Incorrect email or password.";
             }
@@ -51,27 +51,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3454d1">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="css/style.css">
     <title>Login | CodeTrack</title>
 </head>
 <body>
-
-    <h1>Welcome Back to CodeTrack</h1>
-
-    <?php if ($message !== ""): ?>
-        <p><?php echo $message; ?></p>
-    <?php endif; ?>
-
-    <form method="POST" action="login.php">
-        <label>Email</label><br>
-        <input type="email" name="email" required><br><br>
-
-        <label>Password</label><br>
-        <input type="password" name="password" required><br><br>
-
-        <button type="submit">Login</button>
-    </form>
-
-    <p>Don't have an account? <a href="register.php">Register here</a></p>
-
+<main class="auth-page">
+    <section class="auth-card">
+        <a class="logo auth-logo" href="index.php">CodeTrack<span>.</span></a>
+        <h1>Welcome back</h1>
+        <p class="auth-intro">Sign in to continue your learning journey.</p>
+        <?php if (isset($_GET['registered']) && $_GET['registered'] === '1'): ?>
+            <p class="auth-message" role="status">Your account is ready. Sign in to continue.</p>
+        <?php endif; ?>
+        <?php if ($message !== ''): ?>
+            <p class="auth-message" role="alert"><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></p>
+        <?php endif; ?>
+        <form method="POST" action="login.php" class="auth-form">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" autocomplete="email" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
+            <button type="submit" class="primary-btn">Login</button>
+        </form>
+        <p class="auth-switch">New to CodeTrack? <a href="register.php">Create an account</a></p>
+    </section>
+</main>
 </body>
 </html>
