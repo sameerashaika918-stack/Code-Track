@@ -66,6 +66,7 @@ $stmt->close();
     <a href="index.php">Back to Home</a>
     <p>
     <a href="problems.php">Practice Problems</a>
+    <p><a href="tracks.php" class="primary-btn">Explore Learning Tracks</a></p>
 </p>
 
 </body>

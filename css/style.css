@@ -497,3 +497,139 @@ html {
         font-size: 14px;
     }
 }
+
+/* Learning track catalog */
+.learning-page {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 54px 5% 80px;
+}
+
+.learning-heading {
+    max-width: 760px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.learning-heading h1 {
+    margin: 12px 0;
+    color: #202b45;
+    font-size: clamp(30px, 5vw, 44px);
+}
+
+.learning-heading > p:last-child {
+    color: #626b7d;
+    line-height: 1.7;
+}
+
+.track-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.track-card {
+    padding: 26px;
+    border: 1px solid #e3e9f5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(32, 43, 69, .06);
+}
+
+.track-card-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.track-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    place-items: center;
+    border-radius: 14px;
+    background: #eef1ff;
+    font-size: 27px;
+}
+
+.track-card h2 {
+    margin: 0 0 7px;
+    color: #202b45;
+    font-size: 22px;
+}
+
+.track-card-heading p,
+.level-focus {
+    margin: 0;
+    color: #626b7d;
+    line-height: 1.6;
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.level-card {
+    padding: 18px;
+    border-radius: 12px;
+    background: #f4f7ff;
+}
+
+.level-number {
+    margin: 0 0 8px;
+    color: #3454d1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.level-card h3 {
+    margin: 0 0 5px;
+    color: #202b45;
+}
+
+.level-focus {
+    font-size: 13px;
+}
+
+.level-card ul,
+.project-ideas ol {
+    margin: 14px 0 0;
+    padding-left: 19px;
+    color: #49546b;
+    line-height: 1.65;
+}
+
+.level-card li + li,
+.project-ideas li + li {
+    margin-top: 5px;
+}
+
+.project-ideas {
+    margin-top: 18px;
+    border-top: 1px solid #e3e9f5;
+    padding-top: 15px;
+}
+
+.project-ideas summary {
+    color: #3454d1;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    .level-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-page {
+        padding-top: 36px;
+    }
+
+    .track-card {
+        padding: 20px;
+    }
+}
