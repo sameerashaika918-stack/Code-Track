@@ -65,6 +65,7 @@ foreach ($examples as $index => $example) {
 
 $sessionTopics = $track['levels'][$levelNumber - 1]['topics'];
 $sessionTitle = $track['levels'][$levelNumber - 1]['focus'];
+$sessionLesson = $track['levels'][$levelNumber - 1]['lesson'];
 $userId = (int) $_SESSION['user_id'];
 $progressError = '';
 $passedLevels = [];
@@ -178,6 +179,7 @@ $levelName = htmlspecialchars($track['levels'][$levelNumber - 1]['name'], ENT_QU
     <p class="tagline"><?php echo $trackName; ?> · LEVEL <?php echo (int) $levelNumber; ?></p>
     <h1><?php echo $levelName; ?> session: <?php echo htmlspecialchars($sessionTitle, ENT_QUOTES, 'UTF-8'); ?></h1>
     <p class="quiz-intro">15 questions · 5 multiple choice · 5 predict the result · 5 find the error</p>
+    <section class="lesson-note"><h2>Quick study note</h2><p><?php echo htmlspecialchars($sessionLesson, ENT_QUOTES, 'UTF-8'); ?></p></section>
     <p class="quiz-topics"><strong>Topics:</strong> <?php echo htmlspecialchars(implode(' · ', $sessionTopics), ENT_QUOTES, 'UTF-8'); ?></p>
     <p class="pass-rule">Score at least 12 out of 15 to pass. You can retry as many times as you need.</p>
 

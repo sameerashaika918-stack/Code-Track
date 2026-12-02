@@ -879,3 +879,6 @@ html {
 .dashboard-action-card small { color: #626b7d; line-height: 1.5; }
 @media (max-width: 850px) { .dashboard-stats,.dashboard-actions { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 520px) { .dashboard-page { padding-top: 34px; } .dashboard-stats,.dashboard-actions { grid-template-columns: 1fr; } .dashboard-action-card { min-height: 0; } }
+.lesson-note { margin: 18px 0; padding: 18px 20px; border-left: 4px solid #7c3aed; border-radius: 10px; background: #fff; box-shadow: 0 6px 18px rgba(32,43,69,.05); }
+.lesson-note h2 { margin: 0 0 8px; color: #3454d1; font-size: 17px; }
+.lesson-note p { margin: 0; color: #49546b; line-height: 1.7; }
