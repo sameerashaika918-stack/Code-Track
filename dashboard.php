@@ -70,5 +70,6 @@ $stmt->close();
     <p><a href="tracks.php" class="primary-btn">Explore Learning Tracks</a></p>
 </p>
 
-</body>
+<p><a href="track_projects.php">Project Ideas &amp; Badges</a></p>
+<p><a href="rewards.php">Rewards &amp; Certificates</a></p></body>
 </html>

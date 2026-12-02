@@ -820,3 +820,34 @@ html {
 .passed-status { color: #15803d; }
 .locked-status { color: #64748b; font-size: 13px; }
 .track-complete { margin: 18px 0 0; color: #15803d; font-weight: 700; }
+/* Project badges, rewards, and certificates */
+.project-list { display: grid; gap: 12px; margin: 0; padding-left: 24px; color: #39445b; }
+.project-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 10px; background: #f4f7ff; }
+.project-complete-form { margin: 0; }
+.project-complete-form button { padding: 8px 12px; font: inherit; cursor: pointer; }
+.project-badge { display: inline-block; margin-left: 9px; color: #15803d; font-size: 13px; font-weight: 700; }
+.reward-summary { display: flex; justify-content: center; gap: 16px; margin: 0 auto 28px; }
+.reward-stat { display: grid; min-width: 150px; gap: 4px; padding: 18px; border-radius: 12px; background: #202b45; color: #fff; text-align: center; }
+.reward-stat strong { color: #a78bfa; font-size: 28px; }
+.reward-stat span { color: #dbe4ff; }
+.reward-badge { padding: 10px 13px; border-radius: 8px; }
+.badge-earned { color: #14532d; background: #dcfce7; }
+.badge-locked { color: #475569; background: #f1f5f9; }
+.reward-card .quiz-actions { margin-top: 12px; }
+.track-project-link { margin: 14px 0 0; }
+.track-project-link a { color: #3454d1; font-weight: 700; text-decoration: none; }
+.track-project-link a:hover { text-decoration: underline; }
+
+.certificate-page { min-height: 100vh; background: #f4f7ff; }
+.certificate-nav { position: static; }
+.certificate-nav button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.certificate-sheet { position: relative; max-width: 940px; min-height: 590px; margin: 48px auto; padding: 70px 7%; border: 10px solid #3454d1; outline: 2px solid #a78bfa; outline-offset: -22px; background: #fff; text-align: center; box-shadow: 0 18px 44px rgba(32,43,69,.12); }
+.certificate-sheet h1 { margin: 18px 0 24px; color: #202b45; font-family: Georgia, serif; font-size: 52px; }
+.certificate-subtitle { margin: 14px 0; color: #626b7d; font-size: 18px; }
+.certificate-name { margin: 12px 0; color: #3454d1; font-family: Georgia, serif; font-size: clamp(30px, 6vw, 44px); }
+.certificate-track { margin: 18px 0; color: #202b45; font-size: 25px; font-weight: 700; }
+.certificate-date { margin-top: 36px; color: #626b7d; }
+.certificate-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 58px; color: #626b7d; font-size: 13px; }
+.certificate-footer span:first-child { color: #3454d1; font-size: 17px; font-weight: 700; }
+@media (max-width: 700px) { .certificate-sheet { min-height: 480px; margin: 22px 12px; padding: 48px 8%; border-width: 7px; } .certificate-sheet h1 { font-size: 40px; } .certificate-footer { flex-direction: column; align-items: center; margin-top: 40px; } }
+@media print { .certificate-page { background: #fff; } .certificate-nav { display: none; } .certificate-sheet { max-width: none; min-height: 0; margin: 0; box-shadow: none; page-break-inside: avoid; } }

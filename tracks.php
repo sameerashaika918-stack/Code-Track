@@ -39,6 +39,7 @@ try {
         <a href="dashboard.php">Dashboard</a>
         <a href="problems.php">Practice</a>
         <a href="tracks.php" aria-current="page">Learning Tracks</a>
+        <a href="rewards.php">Rewards &amp; Certificates</a>
         <a href="logout.php">Log out</a>
     </div>
 </nav>
@@ -99,6 +100,7 @@ try {
                         <?php endforeach; ?>
                     </ol>
                 </details>
+                <p class="track-project-link"><a href="track_projects.php#<?php echo htmlspecialchars($track['slug'], ENT_QUOTES, 'UTF-8'); ?>">Project ideas and badges</a></p>
             </section>
         <?php endforeach; ?>
     </div>
