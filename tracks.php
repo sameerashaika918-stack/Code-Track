@@ -8,6 +8,19 @@ if (!isset($_SESSION['user_id'])) {
 
 $tracks = require __DIR__ . '/includes/track_catalog.php';
 $fullName = htmlspecialchars($_SESSION['full_name'] ?? 'learner', ENT_QUOTES, 'UTF-8');
+$userId = (int) $_SESSION['user_id'];
+$progressByTrack = [];
+$progressError = '';
+require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/includes/quiz_progress.php';
+try {
+    ensureQuizAttemptsTable($conn);
+    foreach ($tracks as $track) {
+        $progressByTrack[$track['slug']] = getPassedQuizLevels($conn, $userId, $track['slug']);
+    }
+} catch (Throwable $exception) {
+    $progressError = 'Session progress is not available right now. Only the first level is open.';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,16 +39,21 @@ $fullName = htmlspecialchars($_SESSION['full_name'] ?? 'learner', ENT_QUOTES, 'U
         <a href="dashboard.php">Dashboard</a>
         <a href="problems.php">Practice</a>
         <a href="tracks.php" aria-current="page">Learning Tracks</a>
+        <a href="logout.php">Log out</a>
     </div>
 </nav>
 <main class="learning-page">
     <header class="learning-heading">
         <p class="tagline">YOUR NEXT STEP</p>
         <h1>Choose a learning track, <?php echo $fullName; ?></h1>
-        <p>Each track is organized into Beginner, Intermediate, and Advanced levels, with topics to study and project ideas to try.</p>
+        <p>Each track has Beginner, Intermediate, and Advanced sessions with topic-based questions and project ideas.</p>
     </header>
+    <?php if ($progressError !== ''): ?>
+        <p class="auth-message" role="alert"><?php echo htmlspecialchars($progressError, ENT_QUOTES, 'UTF-8'); ?></p>
+    <?php endif; ?>
     <div class="track-grid">
         <?php foreach ($tracks as $track): ?>
+            <?php $passedLevels = $progressByTrack[$track['slug']] ?? []; ?>
             <section class="track-card" id="<?php echo htmlspecialchars($track['slug'], ENT_QUOTES, 'UTF-8'); ?>">
                 <div class="track-card-heading">
                     <span class="track-icon" aria-hidden="true"><?php echo htmlspecialchars($track['icon'], ENT_QUOTES, 'UTF-8'); ?></span>
@@ -46,8 +64,13 @@ $fullName = htmlspecialchars($_SESSION['full_name'] ?? 'learner', ENT_QUOTES, 'U
                 </div>
                 <div class="level-grid">
                     <?php foreach ($track['levels'] as $levelIndex => $level): ?>
+                        <?php
+                            $levelNumber = $levelIndex + 1;
+                            $isPassed = in_array($levelNumber, $passedLevels, true);
+                            $isUnlocked = $levelNumber === 1 || in_array($levelNumber - 1, $passedLevels, true);
+                        ?>
                         <article class="level-card">
-                            <p class="level-number">LEVEL <?php echo $levelIndex + 1; ?></p>
+                            <p class="level-number">LEVEL <?php echo $levelNumber; ?></p>
                             <h3><?php echo htmlspecialchars($level['name'], ENT_QUOTES, 'UTF-8'); ?></h3>
                             <p class="level-focus"><?php echo htmlspecialchars($level['focus'], ENT_QUOTES, 'UTF-8'); ?></p>
                             <ul>
@@ -55,9 +78,19 @@ $fullName = htmlspecialchars($_SESSION['full_name'] ?? 'learner', ENT_QUOTES, 'U
                                     <li><?php echo htmlspecialchars($topic, ENT_QUOTES, 'UTF-8'); ?></li>
                                 <?php endforeach; ?>
                             </ul>
+                            <?php if ($isPassed): ?>
+                                <p class="level-status passed-status">Passed</p>
+                            <?php elseif ($isUnlocked): ?>
+                                <a class="session-link" href="quiz.php?track=<?php echo rawurlencode($track['slug']); ?>&amp;level=<?php echo $levelNumber; ?>">Start 15-question session</a>
+                            <?php else: ?>
+                                <p class="level-status locked-status">Pass the previous level to unlock</p>
+                            <?php endif; ?>
                         </article>
                     <?php endforeach; ?>
                 </div>
+                <?php if (count($passedLevels) === 3): ?>
+                    <p class="track-complete">All three levels passed — track reward earned.</p>
+                <?php endif; ?>
                 <details class="project-ideas">
                     <summary>See 4 project ideas</summary>
                     <ol>
