@@ -9,6 +9,9 @@ $pageTitle = "CodeTrack";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $pageTitle; ?></title>
+    <meta name="theme-color" content="#3454d1">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/codetrack-icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
 
 </head>
@@ -25,8 +28,9 @@ $pageTitle = "CodeTrack";
 </div>
 
     <div class="nav-buttons">
-        <a href="#" class="login-btn">Login</a>
-        <a href="#" class="register-btn">Register</a>
+        <button class="install-btn" id="installAppButton" type="button" hidden>Install App</button>
+        <a href="login.php" class="login-btn">Login</a>
+        <a href="register.php" class="register-btn">Register</a>
     </div>
 </nav>
 
@@ -130,7 +134,7 @@ $pageTitle = "CodeTrack";
 <section class="get-started" id="get-started">
     <h2>Ready to Start Your Coding Journey?</h2>
     <p>Take the next step, practice consistently, and track your progress with CodeTrack.</p>
-    <a href="#" class="primary-btn">Get Started</a>
+    <a href="register.php" class="primary-btn">Get Started</a>
 </section>
 <!-- About CodeTrack Section -->
 <section class="about" id="about">
@@ -161,5 +165,40 @@ $pageTitle = "CodeTrack";
         </p>
     </div>
 </footer>
+<script>
+(() => {
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch((error) => {
+                console.error("CodeTrack offline support could not start.", error);
+            });
+        });
+    }
+
+    let installPrompt = null;
+    const installButton = document.getElementById("installAppButton");
+    if (!installButton) return;
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        installPrompt = event;
+        installButton.hidden = false;
+    });
+
+    installButton.addEventListener("click", async () => {
+        if (!installPrompt) return;
+        installButton.disabled = true;
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        installButton.disabled = false;
+        installButton.hidden = true;
+    });
+
+    window.addEventListener("appinstalled", () => {
+        installButton.hidden = true;
+    });
+})();
+</script>
 </body>
 </html>

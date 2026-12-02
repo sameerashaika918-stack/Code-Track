@@ -1,0 +1,18 @@
+{
+  "name": "CodeTrack - Coding Practice and Progress Tracker",
+  "short_name": "CodeTrack",
+  "description": "Practice coding, follow learning tracks, and track your progress.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7ff",
+  "theme_color": "#3454d1",
+  "icons": [
+    {
+      "src": "assets/codetrack-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

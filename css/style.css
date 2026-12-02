@@ -444,3 +444,56 @@ html {
     margin-top: 20px;
     font-size: 13px;
 }
+/* App install action */
+.install-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    border: 1px solid #3454d1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #3454d1;
+    font: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.install-btn:hover {
+    background: #f4f7ff;
+}
+
+.install-btn[hidden] {
+    display: none;
+}
+
+.install-btn:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 5%;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-buttons {
+        gap: 10px;
+    }
+
+    .install-btn,
+    .nav-buttons a {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+}

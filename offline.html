@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3454d1">
+  <title>Offline | CodeTrack</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; font-family: Arial, sans-serif; color: #202b45; background: #f4f7ff; }
+    main { max-width: 480px; padding: 36px; text-align: center; background: #fff; border-radius: 18px; box-shadow: 0 12px 35px rgba(32, 43, 69, .1); }
+    h1 { margin-top: 0; color: #3454d1; }
+    p { line-height: 1.7; color: #626b7d; }
+    button { padding: 12px 20px; border: 0; border-radius: 8px; color: #fff; background: #3454d1; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>You’re offline</h1>
+    <p>Connect to the internet and try again. Your CodeTrack account pages and progress are not stored on this device for offline use.</p>
+    <button type="button" onclick="window.location.reload()">Try again</button>
+  </main>
+</body>
+</html>
