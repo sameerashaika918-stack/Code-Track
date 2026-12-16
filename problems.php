@@ -52,6 +52,8 @@ $result = $conn->query($sql);
                 </p>
             </section>
 
+            <p><a class="solve-button" href="problem_workspace.php?id=<?php echo (int) $problem["problem_id"]; ?>">Solve this problem</a></p>
+
             <hr>
 
         <?php endwhile; ?>
