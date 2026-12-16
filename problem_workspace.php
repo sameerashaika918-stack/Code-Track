@@ -127,7 +127,7 @@ $escape = static function ($value): string {
         ]},
         "reverse-string": { fn:"reverseString", cases:[
             { input:["hello"], expected:"olleh" },
-            { input:["CodeTrack"], expected:"karT edoC" },
+            { input:["CodeTrack"], expected:"kcarTedoC" },
             { input:[""], expected:"" }
         ]},
         "palindrome": { fn:"isPalindrome", cases:[
