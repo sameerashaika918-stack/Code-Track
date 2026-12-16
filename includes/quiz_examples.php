@@ -14,12 +14,12 @@ return [
 ['Loops','int s=0; for(int i=1;i<=3;i++) s+=i; printf("%d",s);','6','for(int i=1;i<3;i++) s+=i;','Include 3 by changing the test to i<=3.','The loop adds 1, 2, and 3.'],
 ['Functions','int twice(int n){return n*2;} printf("%d",twice(4));','8','int twice(int n){return n+2;}','Return n*2 from the function.','The function doubles its argument.'],
 ['Arrays','int a[]={2,4,6}; printf("%d",a[1]);','4','int a[]={2,4,6}; printf("%d",a[3]);','Use a valid index such as a[1].','C arrays start at index zero and this array has three items.'],
-['Strings','char s[]="code"; printf("%c",s[0]);','c','char s[]="code"; printf("%c",s[4]);','Read a character at index 0 through 3.','The visible characters occupy indexes zero through three.'],
+['Strings','char s[]="code"; printf("%c",s[0]);','c','char s[]="code"; printf("%c",s[5]);','Use a valid character index from 0 through 3.','The string has four visible characters; index 5 is outside the array.'],
 ['Pointers','int n=7; int *p=&n; printf("%d",*p);','7','int n=7; int *p=n;','Initialize p with the address &n.','A pointer stores an address and *p reads the value there.'],
 ],
 3 => [
 ['Structures','struct P{int x;}; struct P p={4}; printf("%d",p.x);','4','struct P p={4}; printf("%d",p->x);','Use dot notation for a structure value.','The arrow operator is for a pointer to a structure.'],
-['Dynamic memory','int *p=malloc(sizeof *p); *p=5; printf("%d",*p);','5','int *p=malloc(sizeof p); *p=5;','Allocate sizeof *p bytes for the pointed-to value.','sizeof *p matches the type stored at the allocated address.'],
+['Dynamic memory','int *p=malloc(sizeof *p); *p=5; printf("%d",*p); free(p);','5','int *p=malloc(sizeof *p); *p=5; free(*p);','Pass the allocated pointer to free(p), not the integer *p.','free must receive the address returned by malloc.'],
 ['Linked lists','int a[]={2,8}; int *p=a; printf("%d",*(p+1));','8','int a[]={2,8}; int *p=a; printf("%d",*p+1);','Dereference the next element with *(p+1).','Pointer arithmetic moves to the next array element.'],
 ['Unions','union V{int n;}; union V v={9}; printf("%d",v.n);','9','union V v={9}; printf("%d",v->n);','Use dot notation for a union value.','A union value uses the same member access as a structure value.'],
 ['Safe formatting','int n=12; printf("%d",n);','12','int n=12; printf("%s",n);','Use %d for an integer.','The format specifier must match the argument type.'],
@@ -43,8 +43,8 @@ return [
 3 => [
 ['Generators','g=(x*x for x in [1,2,3]); print(next(g))','1','g=(x*x for x in [1,2,3]); print(g[0])','Use next(g) to get the next generated value.','A generator yields values one at a time and is not indexed.'],
 ['Decorators','def tag(f): return lambda: "ok"; print(tag(None)())','ok','def tag(f): return lambda: "ok"; print(tag(None))','Call the returned function with ().','The decorator result is a function that must be called.'],
-['Context managers','with open("x") as f: print(f.closed)','False','with open("x") as f: print(f.clsoed)','Use the file attribute closed.','The with block opens the file until its body finishes.'],
-['Sorting keys','items=["bbb","a"]; print(sorted(items,key=len)[0])','a','items=["bbb","a"]; print(sorted(items)[0])','Sort with key=len to order by length.','A key function controls the value used for ordering.'],
+['Context managers',"import io\nfrom contextlib import closing\nwith closing(io.StringIO('ok')) as f:\n    print(f.closed)",'False',"import io\nfrom contextlib import closing\nwith closing(io.StringIO('ok')) as f:\n    print(f.clsoed)",'Use the correct attribute name closed.','The context manager closes the file-like object after the block.'],
+['Sorting keys','items=["aa","b"]; print(sorted(items,key=len)[0])','b','items=["aa","b"]; print(sorted(items)[0])','Sort with key=len to order by length.','A key function controls the value used for ordering.'],
 ['Testing','def add(a,b): return a+b; print(add(2,3)==5)','True','def add(a,b): return a-b; print(add(2,3)==5)','Return a+b from the add function.','A small assertion checks the expected result.'],
 ],
 ],
@@ -74,10 +74,10 @@ return [
 'dsa' => [
 1 => [
 ['Array indexing','a=[2,4,6]; print(a[1])','4','a=[2,4,6]; print(a[3])','Use index 0, 1, or 2.','The second item is at index one.'],
-['Searching','a=[1,3,5]; print(3 in a)','True','a=[1,3,5]; print(4 in a)','Check for a value that is present, such as 3.','Membership search returns whether the value exists.'],
-['Sorting','print(sorted([3,1,2]))','[1, 2, 3]','print(sorted([3,1,2],reverse=True))','Omit reverse=True for ascending order.','The default sort order is ascending.'],
+['Searching','a=[1,3,5]; print(3 in a)','True','a=[1,3,5]; print(3 not in a)','Use in instead of not in for a presence check.','The not in operator reverses the membership result.'],
+['Sorting','print(sorted([3,1,2]))','[1, 2, 3]','print(sorted([3,1,2],reverse=descending))','Remove reverse=descending for ascending order.','The default sorted order is ascending; descending is not defined here.'],
 ['Linked lists','nodes=["A","B"]; print(nodes[1])','B','nodes=["A","B"]; print(nodes[2])','Access the second node with index 1.','This two-item sequence has valid indexes zero and one.'],
-['Complexity','for x in [1,2,3]: print(x)','3 items','for x in [1,2,3]: for y in [1,2,3]: print(x,y)','Use one loop for a single pass.','One loop visits each of the three items once.'],
+['Complexity','for x in [1,2,3]: print(x)','3 items','for x in [1,2,3]: print(y)','Print x, the variable declared by the loop.','One loop visits n items once, so its work grows linearly.'],
 ],
 2 => [
 ['Stacks','s=[1,2]; s.append(9); print(s.pop())','9','s=[1,2]; print(s[0])','Use pop() to remove the top stack item.','A stack removes the most recently added item.'],
@@ -173,8 +173,8 @@ return [
 ],
 2 => [
 ['Regression','prediction=3.0; actual=2.0; print(abs(actual-prediction))','1.0','prediction=3.0; actual=2.0; print(actual-prediction)','Use abs(actual-prediction) to get a nonnegative error.','Absolute error measures distance without a negative sign.'],
-['Classification metrics','tp=8; fp=2; print(tp/(tp+fp))','0.8','tp=8; fp=0; print(tp/(tp+fp))','Use the actual positive and predicted positive counts.','Precision is true positives divided by predicted positives.'],
-['Overfitting','train_score=1.0; test_score=0.6; print(train_score>test_score)','True','train_score=0.6; test_score=1.0; print(train_score>test_score)','Compare training score with the lower test score.','A much higher training score can signal overfitting.'],
+['Classification metrics','tp=8; fp=2; print(tp/(tp+fp))','0.8','tp=8; fp=2; print(tp/fp)','Use tp/(tp+fp) for precision.','Precision is true positives divided by predicted positives.'],
+['Overfitting','train_score=1.0; test_score=0.6; print(train_score>test_score)','True','train_score=1.0; test_score=0.6; print(train_score<test_score)','Use > to compare the training score with the test score.','A higher training score than test score can signal overfitting.'],
 ['Data preparation','x=[2,4]; scaled=[v/2 for v in x]; print(scaled[1])','2.0','x=[2,4]; scaled=[v/2 for v in x]; print(scaled[2])','Use index 0 or 1 for this two-item list.','Scaling transforms feature values to a chosen range.'],
 ['Pipelines','steps=["scale","model"]; print(len(steps))','2','steps=["scale","model"]; print(steps[2])','Read a valid step at index 0 or 1.','A pipeline applies preprocessing and a model in sequence.'],
 ],
