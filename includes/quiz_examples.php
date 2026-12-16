@@ -29,15 +29,15 @@ return [
 1 => [
 ['Variables and types','n=2; print(n+2)','4','n=2; print(n +)','Complete the expression with a value after the plus sign.','The variable stores an integer and the expression adds two.'],
 ['Input and output','n=int("5"); print(n+1)','6','n="5"; print(n+1)','Convert the text to an integer before adding.','Input text must be converted before numeric addition.'],
-['Operators','print(10//2)','5','print(9 % 2)','Use // for the whole-number quotient.','The percent operator returns the remainder.'],
+['Operators','print(10//2)','5','print(10//0)','Use a nonzero divisor.','Dividing by zero raises an error.'],
 ['Conditions','n=4; print("even" if n%2==0 else "odd")','even','if n%2=0: print("even")','Use == to compare the remainder with zero.','A condition uses equality comparison, not assignment.'],
-['Loops','print(sum(range(1,5)))','10','print(sum(range(1,3)))','Use range(1,4) to include 1, 2, and 3.','The stop value in range is excluded.'],
+['Conditions and simple collections','values=[1,2,3,4]; print(4 in values)','True','values=[1,2,3,4]; print(4 not in values)','Use in, not not in, to check whether 4 is present.','The not in operator reverses a membership check.'],
 ],
 2 => [
 ['Functions','def twice(n): return n*2; print(twice(4))','8','def twice(n): return n+2','Return n*2 to double the input.','A function returns the value produced by its body.'],
 ['Comprehensions','print([x*x for x in [1,2,3]])','[1, 4, 9]','print([x*x for x in [1,2,3] if x>3])','Remove the filter or use a condition that keeps the intended values.','The comprehension squares each value in the list.'],
 ['Dictionaries','d={"a":3}; print(d["a"])','3','d={"a":3}; print(d["b"])','Read the key that exists, "a".','A dictionary lookup uses its key.'],
-['Exceptions','try: print(int("4"))','4','try: print(int("four"))','Convert a numeric string such as "4".','int can convert text that represents a whole number.'],
+['Exceptions','print(int("4"))','4','print(int("four"))','Convert a numeric string such as "4".','int can convert text that represents a whole number; invalid text raises ValueError.'],
 ['Classes','class Box: pass; b=Box(); print(isinstance(b,Box))','True','class Box: pass; b=Box; print(isinstance(b,Box))','Create an instance with Box().','The class call creates an object of that class.'],
 ],
 3 => [
@@ -172,7 +172,7 @@ return [
 ['Evaluation','correct=8; total=10; print(correct/total)','0.8','correct=8; total=0; print(correct/total)','Use a nonzero number of evaluated examples.','Accuracy is correct predictions divided by all predictions.'],
 ],
 2 => [
-['Regression','prediction=2.5; actual=3.0; print(abs(actual-prediction))','0.5','prediction=2.5; actual=3.0; print(actual-prediction)','Use absolute error to measure distance without sign.','Regression predicts a numeric value.'],
+['Regression','prediction=3.0; actual=2.0; print(abs(actual-prediction))','1.0','prediction=3.0; actual=2.0; print(actual-prediction)','Use abs(actual-prediction) to get a nonnegative error.','Absolute error measures distance without a negative sign.'],
 ['Classification metrics','tp=8; fp=2; print(tp/(tp+fp))','0.8','tp=8; fp=0; print(tp/(tp+fp))','Use the actual positive and predicted positive counts.','Precision is true positives divided by predicted positives.'],
 ['Overfitting','train_score=1.0; test_score=0.6; print(train_score>test_score)','True','train_score=0.6; test_score=1.0; print(train_score>test_score)','Compare training score with the lower test score.','A much higher training score can signal overfitting.'],
 ['Data preparation','x=[2,4]; scaled=[v/2 for v in x]; print(scaled[1])','2.0','x=[2,4]; scaled=[v/2 for v in x]; print(scaled[2])','Use index 0 or 1 for this two-item list.','Scaling transforms feature values to a chosen range.'],
