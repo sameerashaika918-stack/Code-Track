@@ -62,28 +62,25 @@ $pageTitle = "CodeTrack";
             <span></span>
         </div>
 
-        <p>CodeTrack Workspace</p>
+        <p>CodeTrack Learning Map</p>
         <div class="progress-info">
-    <span>Daily Progress</span>
-    <strong>75%</strong>
-</div>
-<div class="progress-bar">
-    <div class="progress-fill"></div>
+    <span>Learning tracks</span>
+    <strong>8</strong>
 </div>
 <div class="coding-stats">
     <div class="stat-item">
         <strong>24</strong>
-        <span>Solved</span>
+        <span>Levels</span>
     </div>
 
     <div class="stat-item">
-        <strong>7</strong>
-        <span>Day Streak</span>
+        <strong>96</strong>
+        <span>Lessons</span>
     </div>
 
     <div class="stat-item">
-        <strong>450</strong>
-        <span>Points</span>
+        <strong>32</strong>
+        <span>Project ideas</span>
     </div>
 </div>
         <div class="code-line purple"></div>

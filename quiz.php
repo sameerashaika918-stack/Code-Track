@@ -29,18 +29,35 @@ if (count($examples) !== 5) {
     exit('Learning session content is not available.');
 }
 
+$randomizeOptions = static function (array $choices, int $correctIndex): array {
+    $order = range(0, count($choices) - 1);
+    shuffle($order);
+    $options = [];
+    $answer = 0;
+    foreach ($order as $position => $choiceIndex) {
+        $options[] = $choices[$choiceIndex];
+        if ($choiceIndex === $correctIndex) {
+            $answer = $position;
+        }
+    }
+    return [$options, $answer];
+};
+
 $questions = [];
 $topics = array_column($examples, 0);
 $outputs = array_column($examples, 2);
 $fixes = array_column($examples, 4);
 foreach ($examples as $index => $example) {
+    [$topicOptions, $topicAnswer] = $randomizeOptions($topics, $index);
+    [$outputOptions, $outputAnswer] = $randomizeOptions($outputs, $index);
+    [$fixOptions, $fixAnswer] = $randomizeOptions($fixes, $index);
     $questions[] = [
         'id' => 'concept-' . $index,
         'type' => 'Multiple choice',
         'prompt' => 'Which topic is demonstrated by this example?',
         'snippet' => $example[1],
-        'options' => $topics,
-        'answer' => $index,
+        'options' => $topicOptions,
+        'answer' => $topicAnswer,
         'explanation' => $example[5],
     ];
     $questions[] = [
@@ -48,8 +65,8 @@ foreach ($examples as $index => $example) {
         'type' => 'Predict the result',
         'prompt' => 'What result does this example produce?',
         'snippet' => $example[1],
-        'options' => $outputs,
-        'answer' => $index,
+        'options' => $outputOptions,
+        'answer' => $outputAnswer,
         'explanation' => 'Expected result: ' . $example[2] . '. ' . $example[5],
     ];
     $questions[] = [
@@ -57,8 +74,8 @@ foreach ($examples as $index => $example) {
         'type' => 'Find the error',
         'prompt' => 'Which change fixes the issue in this example?',
         'snippet' => $example[3],
-        'options' => $fixes,
-        'answer' => $index,
+        'options' => $fixOptions,
+        'answer' => $fixAnswer,
         'explanation' => $example[4] . ' ' . $example[5],
     ];
 }
