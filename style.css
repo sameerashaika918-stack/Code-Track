@@ -1,0 +1,56 @@
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2940;background:#f4f6fb;line-height:1.55;--blue:#3454d1;--muted:#54647b;--line:#dce3f0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--blue)}
+button,a{font:inherit}
+button{cursor:pointer}
+.topbar{background:#18243d;color:white;display:flex;align-items:center;gap:2rem;padding:1rem max(5vw,1rem);flex-wrap:wrap}
+.brand{font-size:1.65rem;font-weight:800;color:white;text-decoration:none;letter-spacing:-.06em}
+.brand span{color:#8ba4ff}
+nav{display:flex;gap:1.3rem;flex:1;flex-wrap:wrap}
+nav a{color:#e1e8ff;text-decoration:none;font-weight:600}
+nav a:hover,.topbar a:focus-visible{text-decoration:underline}
+.demo-label,.eyebrow,.tag{font-size:.78rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+.demo-label{background:#334362;color:#e1e8ff;padding:.4rem .75rem;border-radius:2rem}
+main{width:min(1120px,92%);margin:2rem auto;flex:1}
+.hero{background:linear-gradient(120deg,#233d93,#3454d1 65%,#536fe3);color:white;border-radius:22px;padding:clamp(1.5rem,4vw,3.4rem);margin-bottom:2rem}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.05em;margin:.5rem 0 1rem;max-width:760px}
+.hero p{max-width:700px;color:#e5ebff;font-size:1.06rem}
+.hero .eyebrow{color:#cbd8ff}
+.stats{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.stat{background:#ffffff18;border:1px solid #ffffff35;padding:.65rem 1rem;border-radius:12px;min-width:115px}
+.stat strong{display:block;font-size:1.5rem;line-height:1.25}
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em}
+h1{font-size:clamp(1.9rem,4vw,2.8rem)}
+h2{font-size:1.65rem}
+.muted,.subtle{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:1rem}
+.card,.panel,.question{background:white;border:1px solid var(--line);border-radius:16px;padding:1.3rem;box-shadow:0 3px 12px #18243d08}
+.card{display:flex;flex-direction:column;gap:.5rem}
+.card h3,.panel h3{margin:.25rem 0}
+.card p{margin:.25rem 0 .8rem;flex:1}
+.tag{color:#3151bc;background:#edf1ff;border-radius:2rem;padding:.3rem .65rem;align-self:flex-start;display:inline-block;letter-spacing:.035em}
+.action,.secondary{display:inline-block;border:0;border-radius:9px;padding:.65rem 1rem;font-weight:700;text-decoration:none;text-align:center}
+.action{background:var(--blue);color:white}
+.secondary{background:#edf1ff;color:#2948b4}
+.action:hover,.secondary:hover{filter:brightness(.95)}
+button:disabled{cursor:default;opacity:.55}
+.panel{margin:1rem 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.bar{height:9px;background:#e4e9f5;border-radius:10px;overflow:hidden;margin:.8rem 0}
+.bar span{display:block;background:#4565db;height:100%;border-radius:10px}
+.topics{display:grid;gap:.6rem;margin:1rem 0}
+.topic{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.7rem .9rem;background:#f5f7fc;border-radius:9px;text-decoration:none;color:#253c78;font-weight:600}
+pre{background:#18243d;color:#e5ebff;padding:1rem;border-radius:12px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+code,pre{font-family:Consolas,ui-monospace,monospace}
+.question{margin:1rem 0}
+.question legend{font-weight:750;padding:0 .35rem}
+.choice{display:flex;align-items:flex-start;gap:.65rem;padding:.6rem;border-radius:8px;cursor:pointer}
+.choice:hover{background:#f3f6ff}
+.choice input{margin-top:.35rem;accent-color:var(--blue)}
+.notice{background:#e9efff;border-left:4px solid var(--blue);padding:.8rem 1rem;border-radius:8px;margin:1rem 0}
+.success{background:#e8f6ef;border-color:#21835a}
+.back{display:inline-block;margin-bottom:.8rem;font-weight:650;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:1.2rem 5vw;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.9rem}
+:focus-visible{outline:3px solid #7593ff;outline-offset:3px}
+@media(max-width:600px){.topbar{gap:.7rem}.topbar nav{order:3;width:100%;gap:1rem}.demo-label{margin-left:auto}.card,.panel,.question{padding:1rem}main{margin:1rem auto}}
